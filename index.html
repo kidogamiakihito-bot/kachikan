@@ -187,6 +187,11 @@ main{perspective:1000px}
 .toggle[aria-pressed="true"]{background:#2a0f24;color:#ffc94d}
 .sbox .close{background:#2a0f24;color:#fff;border-color:#2a0f24}
 .sbox .close:disabled{opacity:.35}
+body[data-mode="ura"]{--night:#0c0414;--night-2:#2a0a3d;--accent:#a21cf0;--glow:rgba(162,28,240,.7);--soft:#ecd3ff;--ink:#14061f;--card:#fbf6ff}
+.modes button[data-m="ura"]{grid-column:1/-1;border-color:#a21cf0;color:#ecd3ff;background:rgba(162,28,240,.18)}
+.modes button[data-m="ura"][aria-pressed="true"]{background:#a21cf0;color:#fff}
+.modes button[hidden]{display:none}
+h1{cursor:default;-webkit-touch-callout:none}
 </style>
 </head>
 <body data-mode="jinsei">
@@ -201,6 +206,7 @@ main{perspective:1000px}
   <button type="button" data-m="normal" aria-pressed="false">セクシー編</button>
   <button type="button" data-m="hard" aria-pressed="false">R18編</button>
   <button type="button" data-m="mix" aria-pressed="false">ミックス</button>
+  <button type="button" data-m="ura" id="urabtn" aria-pressed="false" hidden>裏R18編</button>
 </div>
 <main>
   <section class="card" id="card" aria-live="polite">
@@ -265,6 +271,18 @@ main{perspective:1000px}
 </div>
 <script>
 const DECKS={
+ura:{name:"裏R18編",cards:[
+ ["好きな体位は？",["正常位","バック","騎乗位","対面座位","寝バック","立ったまま","横向きで後ろから"]],
+ ["興奮するプレイは？",["目隠し","軽く縛る／縛られる","言葉責め","鏡の前","声を我慢させる／する","おもちゃ","コスプレ"]],
+ ["使ってみたいおもちゃは？",["ローター","バイブ","電マ","手錠","目隠し","ローション","コスプレ衣装"]],
+ ["オカズにするなら？",["動画","マンガ・同人","官能小説","音声作品","グラビア","妄想だけ","元恋人の記憶"]],
+ ["脱がせ方・脱がされ方で好きなのは？",["ゆっくり一枚ずつ","少し強引に","キスしながら","自分で脱いでもらう","着たまま","脱がせ合う","電気を消してから"]],
+ ["興奮する言葉責めは？",["名前を呼ばれる","「かわいい」","「えっち」","「もっと」","「やめないで」","「見せて」","「どうしてほしい？」"]],
+ ["相手にしてもらいたいのは？",["上に乗ってくる","耳元でささやく","焦らしてくる","激しく求めてくる","主導権を握ってくる","ゆっくり時間をかける","終わったあと抱きしめる"]],
+ ["一度は試してみたいのは？",["SMルームのあるラブホ","鏡の前で","一緒にお風呂で","車の中で","朝まで何回も","昼間のラブホ","コスプレしたまま"]],
+ ["夜に重視するのは？",["キスの量","前戯の長さ","体位の数","回数","時間の長さ","終わったあとの余韻","声"]],
+ ["自分の自信がある技は？",["キス","焦らし","言葉責め","腰使い","手先の器用さ","体力","雰囲気づくり"]]
+]},
 jinsei:{name:"人生編",cards:[
  ["人生で手に入れたいのは？",["使い切れないお金","健康な体","最高のパートナー","ずば抜けた才能","自由な時間","名声","心の平穏"]],
  ["仕事を選ぶとき大事なのは？",["給料","やりがい","人間関係","休みの多さ","安定","成長できること","勤務地"]],
@@ -303,11 +321,11 @@ normal:{name:"セクシー編",cards:[
 ]},
 hard:{name:"R18編",cards:[
  ["相手に求めるタイプは？",["ドS","ややS","その日の気分次第","ややM","ドM","ひたすらご奉仕型","完全おまかせ型"]],
- ["興奮するプレイは？",["目隠し","軽く縛る／縛られる","言葉責め","鏡の前","声を我慢させる／する","おもちゃ","コスプレ"]],
  ["触られると弱い場所は？",["耳","首筋","背中","内もも","脇腹","胸","腰"]],
- ["好きな体位は？",["正常位","バック","騎乗位","対面座位","寝バック","立ったまま","横向きで後ろから"]],
  ["相手の興奮する姿は？",["必死に声を我慢している","恥ずかしがっている","自分から求めてくる","余裕がなくなっている","甘えてくる","上から見下ろしてくる","終わった後の放心状態"]],
  ["ムラムラするタイミングは？",["朝起きた瞬間","仕事中","酔った帰り道","風呂の中","寝る直前","疲れている時ほど","相手が忙しそうな時"]],
+ ["したくなる時間帯は？",["朝","昼間","夕方","夜","深夜","明け方","時間を忘れて一日中"]],
+ ["相手に見せたい・見たい姿は？",["下着姿","風呂上がり","寝起き","汗だく","スーツや制服姿","メガネ姿","すっぴん"]],
  ["相手に本当は言いたいのは？",["もっと声を出して","もっと攻めてきて","もっと時間をかけて","ちゃんと感想を言って","電気はつけたままで","そっちから誘って","終わってすぐ寝ないで"]],
  ["正直、バレたくないのは？",["検索履歴","好きなジャンル","一人でする頻度","過去の人数","妄想の相手","持っている道具","元恋人との比較"]],
  ["前戯で大事なのは？",["キス","言葉","じらし","雰囲気づくり","マッサージ","とにかく長さ","脱がせ方"]],
@@ -397,14 +415,15 @@ function show(){
   });
   $("count").textContent=(pos+1)+" / "+order.length;
   const c=$("card");c.classList.remove("swap","wobble","quake");void c.offsetWidth;
-  c.classList.add(k==="normal"?"wobble":k==="hard"?"quake":"swap");
-  fx(k);
-  sfx(k);
+  const kk=k==="ura"?"hard":k;
+  c.classList.add(kk==="normal"?"wobble":kk==="hard"?"quake":"swap");
+  fx(kk);
+  sfx(kk);
 }
 function setMode(m){
   mode=m;pos=0;
   order=m==="mix"
-    ? mix(settings.mix.flatMap(k=>DECKS[k].cards.map((_,i)=>[k,i])))
+    ? mix(((x=>x.length?x:SET_ORDER)(settings.mix.filter(k=>k!=="ura"||secret))).flatMap(k=>DECKS[k].cards.map((_,i)=>[k,i])))
     : DECKS[m].cards.map((_,i)=>[m,i]);
   document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   show();
@@ -486,19 +505,20 @@ $("prev").onclick=()=>{pos=(pos-1+order.length)%order.length;show()};
 $("shuffle").onclick=()=>{mix(order);pos=0;show()};
 
 /* 設定: ミックスの対象と効果音。この端末にだけ保存する */
-const COLORS={jinsei:"#c9730a",moshimo:"#0fa890",deep:"#5b5ff0",normal:"#ff3d8b",hard:"#e0162f"};
+const COLORS={jinsei:"#c9730a",moshimo:"#0fa890",deep:"#5b5ff0",normal:"#ff3d8b",hard:"#e0162f",ura:"#a21cf0"};
 const SET_ORDER=["jinsei","moshimo","deep","normal","hard"];
 let settings={mix:SET_ORDER.slice(),sound:true};
+const visOrder=()=>secret?SET_ORDER.concat("ura"):SET_ORDER;
 try{const v=JSON.parse(localStorage.getItem("kachikan-settings")||"null");
   if(v){if(Array.isArray(v.mix))settings.mix=v.mix.filter(k=>DECKS[k]);if(typeof v.sound==="boolean")settings.sound=v.sound}}catch(e){}
 function saveSettings(){try{localStorage.setItem("kachikan-settings",JSON.stringify(settings))}catch(e){}}
-function mixTotal(){return settings.mix.reduce((a,k)=>a+DECKS[k].cards.length,0)}
+function mixTotal(){return settings.mix.filter(k=>k!=="ura"||secret).reduce((a,k)=>a+DECKS[k].cards.length,0)}
 function drawSettings(){
   const box=$("setdecks");box.innerHTML="";
-  SET_ORDER.forEach(k=>{
+  visOrder().forEach(k=>{
     const l=document.createElement("label");l.className="srow";l.style.setProperty("--c",COLORS[k]);
     const c=document.createElement("input");c.type="checkbox";c.id="mix-"+k;c.checked=settings.mix.includes(k);
-    c.onchange=()=>{settings.mix=SET_ORDER.filter(x=>x===k?c.checked:settings.mix.includes(x));saveSettings();drawTotal()};
+    c.onchange=()=>{settings.mix=SET_ORDER.concat("ura").filter(x=>x===k?c.checked:settings.mix.includes(x));saveSettings();drawTotal()};
     const d=document.createElement("span");d.className="dot";
     const t=document.createElement("span");t.textContent=DECKS[k].name;
     const n=document.createElement("span");n.className="n";n.textContent=DECKS[k].cards.length+"問";
@@ -520,6 +540,27 @@ $("setclose").onclick=()=>{
   $("set").hidden=true;
   if(mode==="mix"&&settings.mix.join()!==mixSig)setMode("mix");
 };
+
+/* 裏モード: タイトルを長押しで出し入れ。保存しない */
+let secret=false;
+function setSecret(on){
+  secret=on;
+  $("urabtn").hidden=!on;
+  if(!RM){
+    const f=$("flash");f.style.background=on?"#a21cf0":"";f.classList.remove("on");void f.offsetWidth;f.classList.add("on");
+    const st=document.createElement("span");st.className="stamp";st.textContent=on?"裏モード":"表に戻る";
+    st.style.color=st.style.borderColor="#d58cff";
+    st.addEventListener("animationend",()=>{st.remove();f.style.background=""});$("fx").append(st);
+  }
+  sfx(on?"open":"swish");
+  if(!on&&mode==="ura")setMode("jinsei");
+  else if(mode==="mix")setMode("mix");
+}
+let lp=null;
+const H=document.querySelector("h1");
+H.addEventListener("pointerdown",()=>{clearTimeout(lp);lp=setTimeout(()=>{lp=null;ac();setSecret(!secret)},1500)});
+["pointerup","pointerleave","pointercancel"].forEach(t=>H.addEventListener(t,()=>{clearTimeout(lp);lp=null}));
+H.addEventListener("contextmenu",e=>e.preventDefault());
 setMode("jinsei");
 /* 勝手なズームを止める: ピンチとダブルタップ */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
